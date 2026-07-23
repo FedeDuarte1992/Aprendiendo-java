@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/Estudio.iml" filepath="$PROJECT_DIR$/Estudio.iml" />
+      <module fileurl="file://$PROJECT_DIR$/sistema-stock.iml" filepath="$PROJECT_DIR$/sistema-stock.iml" />
     </modules>
   </component>
 </project>

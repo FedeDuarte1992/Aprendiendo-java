@@ -1,3 +1,5 @@
+package com.fabrica;
+
 public class Main {
     public static void main(String[] args) {
         // 1. Instanciamos el repositorio (usamos la Interfaz a la izquierda)

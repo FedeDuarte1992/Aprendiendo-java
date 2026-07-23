@@ -1,3 +1,4 @@
+package com.fabrica;
 import java.util.List;
 
 public interface StockRepository {
