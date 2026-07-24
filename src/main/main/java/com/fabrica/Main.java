@@ -1,5 +1,14 @@
 package com.fabrica;
 
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
+import org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration;
+
+@SpringBootApplication(exclude = {
+        DataSourceAutoConfiguration.class,
+        HibernateJpaAutoConfiguration.class
+})
 public class Main {
     public static void main(String[] args) {
         // 1. Instanciamos el repositorio (usamos la Interfaz a la izquierda)
@@ -16,5 +25,6 @@ public class Main {
         // 4. Pedimos ver todos
         System.out.println("Productos en stock:");
         System.out.println(repositorio.obtenerTodos());
+        SpringApplication.run(Main.class, args);
     }
 }
