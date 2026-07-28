@@ -2,20 +2,31 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Gestión de Stock - Fábrica</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Stock - React UI</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 30px; background-color: #f4f4f9; }
-        h1 { color: #333; }
-        ul { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        li { margin-bottom: 10px; font-size: 1.1em; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f8f9fa;
+        }
+        #app-react {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
     </style>
 </head>
 <body>
-<h1>📦 Control de Stock</h1>
-<h2>Hoola mundo</h2>
-<h3>Productos cargados desde Spring Boot:</h3>
-<ul id="lista-productos">Cargando productos...</ul>
 
-<script src="app.js"></script>
+<!-- Acá adentro el archivo TablaProductos.js va a renderizar toda la pantalla -->
+<div id="app-react"></div>
+
+<!-- Vinculamos el componente JS -->
+<script src="TablaProductos.js"></script>
+
 </body>
 </html>
