@@ -6,7 +6,7 @@ function AplicacionStock() {
 
     const contenedor = document.getElementById('app-react');
 
-    // 1. Dibuja la estructura base fija solo una vez
+    // 1. Estructura HTML
     contenedor.innerHTML = `
         <h2>📦 Control de Stock - Fábrica</h2>
         
@@ -14,7 +14,7 @@ function AplicacionStock() {
             <h3>➕ Agregar Nuevo Producto</h3>
             <form id="form-producto" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
                 <input type="number" id="input-id" placeholder="ID" required style="width: 70px; padding: 6px;">
-                <input type="text" id="input-sku" placeholder="SKU (ej: TOR-002)" required style="padding: 6px;">
+                <input type="text" id="input-sku" placeholder="Número de SKU (ej: 003)" required style="padding: 6px;">
                 <input type="text" id="input-nombre" placeholder="Nombre" required style="padding: 6px;">
                 <input type="number" id="input-cantidad" placeholder="Cantidad" required style="width: 100px; padding: 6px;">
                 <button type="submit" style="background-color: #28a745; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer;">
@@ -29,10 +29,9 @@ function AplicacionStock() {
     const vistaTabla = document.getElementById('vista-tabla');
     const formulario = document.getElementById('form-producto');
 
-    // 2. Escuchador de eventos (se vincula solo UNA vez para no congelar la pantalla)
     formulario.addEventListener('submit', guardarProducto);
 
-    // 3. Función que renderiza SOLO la tabla
+    // 2. Renderizado de la tabla
     function renderTabla() {
         if (estado.cargando) {
             vistaTabla.innerHTML = '<h3>⏳ Cargando inventario desde Spring Boot...</h3>';
@@ -73,7 +72,7 @@ function AplicacionStock() {
         `;
     }
 
-    // 4. Petición GET al backend
+    // 3. Traer datos (GET)
     async function cargarDatos() {
         try {
             const respuesta = await fetch('/api/productos');
@@ -87,13 +86,35 @@ function AplicacionStock() {
         }
     }
 
-    // 5. Petición POST al backend
+    // 4. Guardar producto con validaciones (POST)
     async function guardarProducto(e) {
         e.preventDefault();
 
+        const idIngresado = parseInt(document.getElementById('input-id').value);
+        let skuIngresado = document.getElementById('input-sku').value.trim().toUpperCase();
+
+        // Si el usuario puso solo números (ej: "003"), le anteponemos el prefijo "TOR-"
+        if (!skuIngresado.startsWith("TOR-")) {
+            skuIngresado = "TOR-" + skuIngresado;
+        }
+
+        // VALIDACIÓN FRONTEND: Comprobar si ya existe el SKU o el ID en la lista local
+        const existeSku = estado.productos.some(p => p.sku.toUpperCase() === skuIngresado);
+        const existeId = estado.productos.some(p => p.id === idIngresado);
+
+        if (existeSku) {
+            alert(`⚠️ El SKU "${skuIngresado}" ya existe en el inventario. Ingrese otro.`);
+            return;
+        }
+
+        if (existeId) {
+            alert(`⚠️ El ID ${idIngresado} ya está utilizado por otro producto.`);
+            return;
+        }
+
         const nuevoProducto = {
-            id: parseInt(document.getElementById('input-id').value),
-            sku: document.getElementById('input-sku').value,
+            id: idIngresado,
+            sku: skuIngresado,
             nombre: document.getElementById('input-nombre').value,
             cantidad: parseInt(document.getElementById('input-cantidad').value)
         };
@@ -108,19 +129,17 @@ function AplicacionStock() {
             });
 
             if (respuesta.ok) {
-                // Limpiamos los inputs del formulario
                 formulario.reset();
-                // Volvemos a pedir los datos a Spring Boot
                 await cargarDatos();
             } else {
-                alert('Error al guardar el producto');
+                const mensajeError = await respuesta.text();
+                alert(`🚨 Falló el guardado: ${mensajeError}`);
             }
         } catch (error) {
             console.error('🚨 Error en la petición POST:', error);
         }
     }
 
-    // Carga inicial
     cargarDatos();
 }
 
