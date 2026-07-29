@@ -13,6 +13,9 @@ public class InMemoryStockRepository implements StockRepository {
         baseDeDatos.add(new Producto(1,"Tornillo 10mm","TOR-001",500));
         baseDeDatos.add(new Producto(2,"Tuerca 10mm","TUE-001",200));
         baseDeDatos.add(new Producto(3,"Tornillo 13mm","TOR-201",500));
+        baseDeDatos.add(new Producto(3,"Tornillo 14mm","TOR-202",520));
+        baseDeDatos.add(new Producto(3,"Tornillo 15mm","TOR-203",520));
+        baseDeDatos.add(new Producto(3,"Tornillo 16mm","TOR-204",520));
     }
 
     @Override

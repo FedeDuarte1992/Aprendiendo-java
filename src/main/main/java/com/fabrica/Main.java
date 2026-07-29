@@ -11,20 +11,7 @@ import org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfigurat
 })
 public class Main {
     public static void main(String[] args) {
-        // 1. Instanciamos el repositorio (usamos la Interfaz a la izquierda)
-        StockRepository repositorio = new InMemoryStockRepository();
-
-        // 2. Creamos productos
-        Producto p1 = new Producto(1, "Tornillo 10mm", "TOR-001", 500);
-        Producto p2 = new Producto(2, "Tuerca 10mm", "TUE-001", 200);
-
-        // 3. Los guardamos
-        repositorio.guardar(p1);
-        repositorio.guardar(p2);
-
-        // 4. Pedimos ver todos
-        System.out.println("Productos en stock:");
-        System.out.println(repositorio.obtenerTodos());
+        // Unica linea necesaria: arranca el servidor web Tomcat y el contexto de Spring
         SpringApplication.run(Main.class, args);
     }
 }
