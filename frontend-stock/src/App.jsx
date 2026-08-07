@@ -37,3 +37,8 @@ export function App() {
 }
 
 export default App;
+
+/* Le pasamos obtenerStock para que la tabla se actualice sola al guardar */
+/* Le pasamos obtenerStock para que la tabla se actualice sola al guardar */
+/* Le pasamos obtenerStock para que la tabla se actualice sola al guardar */
+/* Le pasamos obtenerStock para que la tabla se actualice sola al guardar */
